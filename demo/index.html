@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<link rel="icon" href="data:,">
+<title>Speech data review · One correction, two decisions</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#132c30;font:17px/1.5 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:4vw 24px}header,footer{border-block:1px solid #abbdb9;padding:14px 0}header{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}strong,button{font-weight:700}small,footer{font-size:14px;color:#39585b}h1{font:normal clamp(34px,5vw,60px)/1.05 Georgia,serif;letter-spacing:-.03em;margin:34px 0 14px}p{max-width:75ch;margin:0 0 24px}article{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;margin:26px 0}section{border-radius:16px;padding:24px;background:white;border:1px solid #cedbd8}h2{font-size:21px;margin:0 0 18px}label{display:block;font-weight:600;font-size:15px;margin:15px 0 6px}select,button{font:inherit;color:inherit;border:1px solid #789290;border-radius:7px;padding:9px;background:#fff;max-width:100%}select{width:100%;font-size:16px}button{cursor:pointer;font-size:15px;padding:9px 14px}button:hover{background:#e2eee8}button:disabled{opacity:.5;cursor:default}#result{background:#103d3d;color:white}#result small{color:#c3e7dd}#status{color:#ffca90;font:normal 32px Georgia,serif;margin:20px 0 12px}#status.ok{color:#acedd9}ul{font-size:16px;padding-left:20px}li{margin-bottom:8px}.actions{display:flex;gap:10px;flex-wrap:wrap}#log{margin:18px 0 0}footer{border-bottom:none}@media(max-width:720px){article{grid-template-columns:1fr}main{padding:20px 14px}section{padding:18px}}
+</style>
+<main>
+<noscript>Enable JavaScript to run the example.</noscript>
+<header><a style="color:inherit;font-weight:600" href="../index.html">← Brenald Dzonzi</a><small>Speech data review · Synthetic example</small></header>
+<h1>One correction, two decisions</h1>
+<p>A reviewer approved the transcript of interview A. Can a team use a corrected clip from that interview to train its next speech model? Start by changing permission to “Transcription and training”. Then try selecting a different clip from the same interview for evaluation.</p>
+<article>
+<section>
+<h2>01 &nbsp; Review the evidence</h2>
+<label for="permission">Recorded permission for interview A</label>
+<select id="permission"><option value="only">Transcription only</option><option value="both">Transcription and training</option><option value="missing">Training permission unknown</option></select>
+<label for="flag">Transcriber’s concern about this clip</label>
+<select id="flag"><option value="clear">No open concern</option><option value="hold">Awaiting authorised review</option></select>
+<label for="recording">Source of the evaluation clip</label>
+<select id="recording"><option value="B">Interview B · a separate recording</option><option value="A">Interview A · a different clip</option></select>
+<label for="reference">Source of the evaluation transcript</label>
+<select id="reference"><option value="human">Independently human-verified</option><option value="machine">Machine draft alone</option><option value="unknown">Unknown</option></select>
+</section>
+<section id="result">
+<h2>02 &nbsp; Inspect the decision</h2>
+<small>Transcript approved · Training clip A-01</small>
+<div aria-live="polite" aria-atomic="true"><div id="status"></div><ul id="why"></ul></div>
+<div class="actions"><button id="trial">Simulate release</button><button id="undo" disabled>Roll back</button><button id="reset">Reset</button></div>
+<p id="log" role="status">Version 1 is active.</p>
+</section>
+</article>
+<footer>Illustration of proposed rules for reusing a correction in speech research. No participant data, speech model or real approvals are involved. The example assumes permission for evaluation and uses declared metadata. It cannot verify consent, detect unlabelled duplicates or establish model quality. A real release requires further checks and human authorisation.</footer>
+</main>
+<script>
+const get=id=>document.getElementById(id)
+const controls=[...document.querySelectorAll('select')]
+let active=1
+function check(){
+ const reasons=[]
+ if(get('permission').value!=='both') reasons.push('Exclude A-01. Training requires explicit permission, even after transcript approval.')
+ if(get('flag').value==='hold') reasons.push('Withhold A-01 until an authorised reviewer resolves the concern.')
+ if(get('recording').value==='A') reasons.push('Separate the recordings. Both clips come from interview A, so this test could overstate performance.')
+ if(get('reference').value!=='human') reasons.push('This reference needs independent human verification before it can be used to judge the model.')
+ const ok=!reasons.length
+ get('status').textContent=active===2?'Release simulated':ok?'Ready for human review':'Candidate blocked'
+ get('status').className=ok?'ok':''
+ if(active===2)reasons.push('Version 2 has replaced version 1 in this example. Roll back to practise restoring the earlier release.')
+ else if(ok)reasons.push('These example checks pass. The evaluation clip comes from interview B and has a human-verified reference. Simulate approval, then try a rollback.')
+ get('why').replaceChildren(...reasons.map(text=>{const li=document.createElement('li');li.textContent=text;return li}))
+ get('trial').disabled=!ok||active===2
+ get('undo').disabled=active===1
+ controls.forEach(el=>el.disabled=active===2)
+ return ok
+}
+controls.forEach(el=>el.onchange=check)
+get('trial').onclick=()=>{if(check()){active=2;get('log').textContent='Version 2 is active in this simulation. Roll back to restore version 1.';check()}}
+get('undo').onclick=()=>{active=1;get('log').textContent='Version 1 restored. Version 2 is no longer active.';check()}
+get('reset').onclick=()=>{controls.forEach(el=>el.selectedIndex=0);active=1;get('log').textContent='Version 1 is active.';check()}
+check()
+</script>
+</html>
