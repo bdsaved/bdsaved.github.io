@@ -1,74 +1,115 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Brenald Dzonzi, a Malawian engineer in Blantyre working on Chichewa speech technology, research software and scientific computing.">
-<title>Brenald Dzonzi — Research software &amp; machine learning</title>
-<link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css">
-<link rel="canonical" href="https://bdsaved.github.io/">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#061d39">
+  <meta name="description" content="Brenald Dzonzi, Malawian engineer and data manager in Blantyre. Explore HealthVoice, Chichewa speech technology, blood flow research and software for field teams.">
+  <title>Brenald Dzonzi | Research software and machine learning in Malawi</title>
+  <link rel="canonical" href="https://bdsaved.github.io/">
+  <link rel="icon" href="mark.svg">
+  <link rel="preload" as="font" href="fonts/manrope.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="fonts/source-sans-3.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<header class="wrap">
-<a class="brand" href="./"><img alt="" src="mark.svg" width="34" height="34">Brenald Dzonzi</a>
-<nav aria-label="Main"><a href="#work">Work</a><a href="#research">Research</a><a href="#about">About</a><a class="external" href="https://github.com/bdsaved">GitHub</a></nav>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="cover">
+    <div class="wrap topbar">
+      <a class="brand" href="#top" aria-label="Brenald Dzonzi home"><img src="mark.svg" alt="" width="52" height="48"></a>
+      <nav aria-label="Main">
+        <a href="#work">HealthVoice</a>
+        <a href="#research">Research</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="github out" href="https://github.com/bdsaved">GitHub</a>
+    </div>
+    <div class="wrap intro">
+      <div class="portrait"><img width="1080" height="1624" src="brenald.webp" fetchpriority="high" alt="Brenald Dzonzi"></div>
+      <div class="bio">
+        <p class="location"><svg width="18" height="21" viewBox="0 0 18 21" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 19Q2 12 2 8a7 7 0 0 1 14 0q0 4-7 11Z"/><circle cx="9" cy="8" r="2.5"/></svg>Blantyre, Malawi</p>
+        <h1>Brenald Dzonzi</h1>
+        <p class="lead">I’m an engineer and data manager working in health research. I want us to be able to build, test and run speech models here in Malawi, in the languages we speak.</p>
+        <div class="links">
+          <a class="button" href="demo/index.html">Try the speech demo <span aria-hidden="true">→</span></a>
+          <a class="out" href="https://github.com/bdsaved/masters-pinns">My master’s code</a>
+        </div>
+      </div>
+    </div>
+  </div>
 </header>
-<main class="wrap">
-<section class="intro">
-<div>
-<p class="label"><span class="pin"></span> Blantyre, Malawi</p>
-<h1>Brenald Dzonzi<span>.</span></h1>
-<p class="lead">I build software for health research in Malawi. I want teams here to train, test and run models in the languages we speak.</p>
-</div>
-<figure><img alt="Illustration of a synthetic waveform divided into three clips" width="510" height="280" src="signal.svg"><figcaption>Fig. 01 &nbsp; / &nbsp; Synthetic speech signal</figcaption></figure>
-</section>
-<section id="work" class="feature">
-<div>
-<p class="label">01 &nbsp; / &nbsp; Speech technology</p>
-<h2>HealthVoice</h2>
-<p>Why should it cost so much just to put an interview into writing? That question got me working on offline transcription for research teams who move between Chichewa and English.</p>
-<p>I lead HealthVoice at the Malawi-Liverpool-Wellcome Research Programme. I built a speech pipeline and a workspace where transcribers can listen, correct a draft and review edits.</p>
-</div>
-<aside>
-<p class="label">Interactive example</p>
-<h3>Can a correction become training data?</h3>
-<p>Try a proposed review process with two fictional interviews. See how one decision changes which clips a model can learn from.</p>
-<a class="button" href="demo/index.html">Try the example <span aria-hidden="true">→</span></a>
-</aside>
-</section>
-<section id="research" class="research">
-<div>
-<p class="label">02 &nbsp; / &nbsp; MSc research · University of Cape Town</p>
-<h2>Learning to model blood flow</h2>
-<p>When does adding physics help a neural network? I compared models on problems ranging from a spring and mass to blood flow through a narrowed aorta. I measured accuracy and computing cost against analytical solutions and simulations.</p>
-<p>With very few examples, physics helped on a simple equation. For the aorta simulation, a simpler neural network met my pressure drop criterion. The question I now ask on every project is what the model needs to get right, and at what cost.</p>
-<div class="links"><a class="external" href="https://github.com/bdsaved/masters-pinns">Master’s code</a><a class="external" href="https://open.uct.ac.za/items/b8854baa-8430-4e81-98de-b72d73ca50a1">Dissertation</a></div>
-</div>
-<figure>
-<img src="flow.svg" alt="Illustrative curves tracing a narrowing channel" width="510" height="280">
-<figcaption>Fig. 02 &nbsp; / &nbsp; Channel geometry · schematic</figcaption>
-</figure>
-</section>
-<section class="field">
-<p class="label">03 &nbsp; / &nbsp; Selected engineering work</p>
-<h2>Software in use</h2>
-<div class="item"><h3>ShareBite</h3><div><p>As co-founder and CTO, I built the registration platform students use to book meals in Stellenbosch, South Africa.</p>
-<div class="links"><a class="external" href="https://www.sharebite.co.za/soup-kitchen">Registration</a><a class="external" href="https://www.sharebite.co.za/team">Team</a></div></div></div>
-<div class="item"><h3>AgriTrace Malawi</h3><div><p>I’m co-principal investigator and technical lead on a LUANAR-led crop traceability pilot. We’re designing for field teams who need to record information even when internet access is unreliable.</p>
-<a class="external" href="https://agritrace.renai-labs.com/team">Project team</a></div></div>
-<div class="item"><h3>mPayment</h3><div><p>I work on the backend of MLW’s payment system for research participants and fieldworkers. My work covers approvals, payment integrations and tracing what happened to a transaction.</p></div></div>
-<div class="item"><h3>ODKForm GenAI</h3><div><p>I helped build a tool that turns questionnaires into editable data collection forms. Researchers can review the questions, check the logic and restore a previous version before taking a form into the field.</p>
-<a class="external" href="https://www.mandelarhodes.org/scholarship/scholars/brenald-dzonzi/">MLW projects in my scholar profile</a></div></div>
-</section>
-<section id="about" class="about">
-<p class="label">04 &nbsp; / &nbsp; About me</p>
-<h2>Working from Malawi</h2>
-<p>I’m a Malawian electrical and electronics engineer and a data manager at MLW in Blantyre. As a Mandela Rhodes Scholar, I completed an MSc in Engineering at the University of Cape Town with distinction.</p>
-<p>I’d like to hear from people building tools for African languages, maintaining research software or comparing machine learning with numerical simulation.</p>
-<div class="links"><a class="external" href="https://www.linkedin.com/in/brenald-dzonzi">LinkedIn</a><a class="external" href="https://github.com/bdsaved">GitHub</a><a class="external" href="https://orcid.org/0009-0009-7586-5205">ORCID</a></div>
-</section>
+<main id="main">
+  <section class="wrap focus" id="work" aria-labelledby="voice">
+    <div>
+      <h2 id="voice">HealthVoice</h2>
+      <p class="opening">I kept wondering why it cost us so much just to put an interview into writing.</p>
+      <p>At the Malawi-Liverpool-Wellcome Research Programme (MLW), interviews often move between Chichewa and English. I spent two years making the case for a transcription tool we could run here in Malawi. We secured internal funding, and I now lead HealthVoice.</p>
+      <p>I built an offline speech pipeline and a workspace where transcribers can replay a line, correct a draft or start from scratch. We’re testing how much time that saves and which mistakes people still have to catch.</p>
+    </div>
+    <aside aria-labelledby="example">
+      <img src="signal.svg" width="510" height="145" alt="Three clips cut from one fictional interview. The middle clip is selected.">
+      <h3 id="example">Who decides what a model learns?</h3>
+      <p>A transcriber has corrected a line of speech. The study can use the transcript. Can the team train a model on it?</p>
+      <a class="forward" href="demo/index.html">Try it with two fictional interviews</a>
+    </aside>
+  </section>
+  <div class="tint" id="research">
+    <section class="wrap research" aria-labelledby="research-title">
+      <div>
+        <h2 id="research-title">Research</h2>
+        <p>I studied mechanical engineering at the University of Cape Town as a Mandela Rhodes Scholar and completed my MSc in Engineering with distinction.</p>
+        <a class="out" href="https://orcid.org/0009-0009-7586-5205">ORCID record</a>
+      </div>
+      <div>
+        <article>
+          <h3>Modelling blood flow through a narrowed aorta</h3>
+          <p>For my master’s, I tested when adding physics to a neural network helps. It made a difference when I had very few examples of a simple equation. For the aorta simulation, a simpler network met my target for pressure drop.</p>
+          <div class="links">
+            <a class="out" href="https://open.uct.ac.za/items/b8854baa-8430-4e81-98de-b72d73ca50a1">Read the dissertation</a>
+            <a class="out" href="https://github.com/bdsaved/masters-pinns/tree/main/03_poisson">Poisson benchmark</a>
+          </div>
+        </article>
+        <article>
+          <h3>How people in Malawi view human challenge studies</h3>
+          <p>What would make people willing to take part in a study involving controlled exposure to infection? I helped analyse the responses and write the paper.</p>
+          <a class="out" href="https://journals.plos.org/globalpublichealth/article?id=10.1371/journal.pgph.0006236"><span>Read the paper in <i>PLOS Global Public Health</i></span></a>
+        </article>
+      </div>
+    </section>
+  </div>
+  <section class="wrap projects" id="projects" aria-labelledby="projects-title">
+    <h2 id="projects-title">Other projects</h2>
+    <div class="list">
+      <article>
+        <h3>mPayment</h3>
+        <p>I work on the backend of MLW’s system for paying research participants and fieldworkers. When a receipt goes missing, staff need a way to trace the transaction.</p>
+      </article>
+      <article>
+        <h3>ODKForm GenAI</h3>
+        <p>I helped build a tool that turns paper questionnaires into editable forms. Researchers can check the questions and test which ones a fieldworker should see next.</p>
+      </article>
+      <article>
+        <h3>ShareBite South Africa</h3>
+        <p>As co-founder and CTO, I built the platform that students in Stellenbosch use to book meals.</p>
+        <div class="links"><a class="out" href="https://www.sharebite.co.za/soup-kitchen">Meal registration</a><a class="out" href="https://www.sharebite.co.za/team">Meet the team</a></div>
+      </article>
+      <article>
+        <h3>AgriTrace Malawi</h3>
+        <p>I’m co-principal investigator and technical lead on a LUANAR-led pilot. We’re building tools to trace crops in places where field teams can’t rely on internet access.</p>
+        <a class="out" href="https://agritrace.renai-labs.com/team">AgriTrace team</a>
+      </article>
+    </div>
+  </section>
 </main>
-<footer class="wrap"><span>© Brenald Dzonzi</span><a href="#">Back to top ↑</a></footer>
+<footer id="contact" class="mast">
+  <div id="about" class="wrap foot">
+    <h2>Get in touch</h2>
+    <p>If you work with interviews in African languages, I’d like to hear how your team handles transcription and what takes the most time.</p>
+    <div class="links"><a class="out" href="https://www.linkedin.com/in/brenald-dzonzi">LinkedIn</a><a class="out" href="https://github.com/bdsaved">GitHub</a><a class="out" href="https://www.mandelarhodes.org/scholarship/scholars/brenald-dzonzi/">Mandela Rhodes profile</a></div>
+    <div class="bottom"><span>© Brenald Dzonzi</span><a href="#top">Back to top ↑</a></div>
+  </div>
+</footer>
 </body>
 </html>

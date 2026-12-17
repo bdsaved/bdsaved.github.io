@@ -12,6 +12,6 @@ This is an independent educational illustration of a proposed workflow. It uses 
 
 ## Site
 
-Open `index.html` locally, or run `python -m http.server 8000 --bind 127.0.0.1` in this directory. No build, dependencies, analytics or external fonts are required. GitHub Pages serves the root of the main branch. Both SVG diagrams are original schematic illustrations.
+Run `python -m http.server 8000 --bind 127.0.0.1` in this directory and visit http://127.0.0.1:8000/. No build or external services are required. Manrope and Source Sans 3 are hosted locally under the SIL Open Font License. See the licence files in `fonts/`. GitHub Pages serves the root of the main branch. Both SVG diagrams are original schematic illustrations.
 
 The site links to separate projects. Their authors and institutions retain their respective rights. No permissions for their source, datasets or models are granted by this site.

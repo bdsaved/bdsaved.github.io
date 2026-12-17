@@ -1,40 +1,86 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
-<link rel="icon" href="data:,">
-<title>Speech data review · One correction, two decisions</title>
+<meta name="description" content="Try four checks for reusing interview clips in speech AI. Change permissions, test for overlap and simulate a model rollback using two fictional interviews.">
+<meta name="theme-color" content="#061d39">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'">
+<link rel="canonical" href="https://bdsaved.github.io/demo/">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../style.css">
+<title>Speech data review demo | Brenald Dzonzi</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#132c30;font:17px/1.5 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:4vw 24px}header,footer{border-block:1px solid #abbdb9;padding:14px 0}header{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}strong,button{font-weight:700}small,footer{font-size:14px;color:#39585b}h1{font:normal clamp(34px,5vw,60px)/1.05 Georgia,serif;letter-spacing:-.03em;margin:34px 0 14px}p{max-width:75ch;margin:0 0 24px}article{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;margin:26px 0}section{border-radius:16px;padding:24px;background:white;border:1px solid #cedbd8}h2{font-size:21px;margin:0 0 18px}label{display:block;font-weight:600;font-size:15px;margin:15px 0 6px}select,button{font:inherit;color:inherit;border:1px solid #789290;border-radius:7px;padding:9px;background:#fff;max-width:100%}select{width:100%;font-size:16px}button{cursor:pointer;font-size:15px;padding:9px 14px}button:hover{background:#e2eee8}button:disabled{opacity:.5;cursor:default}#result{background:#103d3d;color:white}#result small{color:#c3e7dd}#status{color:#ffca90;font:normal 32px Georgia,serif;margin:20px 0 12px}#status.ok{color:#acedd9}ul{font-size:16px;padding-left:20px}li{margin-bottom:8px}.actions{display:flex;gap:10px;flex-wrap:wrap}#log{margin:18px 0 0}footer{border-bottom:none}@media(max-width:720px){article{grid-template-columns:1fr}main{padding:20px 14px}section{padding:18px}}
+body{background:var(--mist)}
+.wrap{max-width:1040px}
+.topbar{padding-block:10px}
+.topbar span{font-size:1rem}
+h1{font-size:clamp(2rem,4vw,3.125rem);margin:32px 0 15px}
+header p{max-width:66ch;color:#eaf5ff;margin:0;padding-bottom:36px}
+article{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:24px;margin:32px 0}
+section{min-width:0;padding:28px;border:1px solid var(--line);background:white;border-radius:16px}
+h2{font-size:1.38rem}
+label{display:block;font-weight:640;font-size:1.0625rem;margin:15px 0 5px}
+select,button{font:inherit;color:var(--ink);border:1px solid #58778e;border-radius:6px;padding:9px 12px;background:white;min-height:48px}
+select{width:100%;font-size:1.0625rem}
+button{cursor:pointer;font-size:1.06rem;font-weight:650;border-color:transparent}
+button:hover{background:#dcfffe}
+#trial{background:var(--aqua)}
+button:disabled,#trial:disabled{background:#39546d;color:#dae4ec;cursor:default}
+#result{background:var(--navy);color:white}
+#result h2{color:#d7e6f1;font-size:1.1rem;font-weight:580;margin:0;letter-spacing:0}
+#status{color:#ffca90;font:700 clamp(1.6rem,2.5vw,2rem)/1.23 Manrope,system-ui,sans-serif;margin:15px 0}
+#status.ok{color:var(--aqua)}
+ul{margin:18px 0 22px;padding-left:20px}
+li{margin-bottom:8px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+#log{color:#e2f5ff;font-size:1.0625rem}
+footer{font-size:1.025rem;border-top:1px solid var(--line);padding-block:20px}
+.answer{display:none}
+@media(max-width:780px){
+  article{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:20px}
+  section{padding:18px}
+  .answer{display:flex;justify-content:space-between;padding:0 6px}
+  .topbar span{font-size:.9rem}
+  h1{margin-top:20px}
+  header p{padding-bottom:24px}
+}
 </style>
-<main>
-<noscript>Enable JavaScript to run the example.</noscript>
-<header><a style="color:inherit;font-weight:600" href="../index.html">← Brenald Dzonzi</a><small>Speech data review · Synthetic example</small></header>
-<h1>One correction, two decisions</h1>
-<p>A reviewer approved the transcript of interview A. Can a team use a corrected clip from that interview to train its next speech model? Start by changing permission to “Transcription and training”. Then try selecting a different clip from the same interview for evaluation.</p>
+</head>
+<body>
+<header class="mast">
+<div class="wrap">
+<div class="topbar"><a href="../index.html">← Brenald Dzonzi</a><span>Fictional interviews</span></div>
+<h1>Can this clip go into training?</h1>
+<p>A reviewer approved the transcript of interview A. Try changing its permission to “Transcription and training”. Then see what happens if you test the model on another clip from that same interview.</p>
+</div>
+</header>
+<main class="wrap">
+<noscript>Enable JavaScript to try the example.</noscript>
 <article>
 <section>
-<h2>01 &nbsp; Review the evidence</h2>
+<h2>Review clip A-01</h2>
 <label for="permission">Recorded permission for interview A</label>
-<select id="permission"><option value="only">Transcription only</option><option value="both">Transcription and training</option><option value="missing">Training permission unknown</option></select>
+<select id="permission"><option value="only">Transcription only</option><option value="both">Transcription and training</option><option value="missing">Unknown</option></select>
 <label for="flag">Transcriber’s concern about this clip</label>
-<select id="flag"><option value="clear">No open concern</option><option value="hold">Awaiting authorised review</option></select>
+<select id="flag"><option value="clear">No open concern</option><option value="hold">Awaiting review</option></select>
 <label for="recording">Source of the evaluation clip</label>
-<select id="recording"><option value="B">Interview B · a separate recording</option><option value="A">Interview A · a different clip</option></select>
+<select id="recording"><option value="B">Interview B (separate)</option><option value="A">Interview A (same source)</option></select>
 <label for="reference">Source of the evaluation transcript</label>
-<select id="reference"><option value="human">Independently human-verified</option><option value="machine">Machine draft alone</option><option value="unknown">Unknown</option></select>
+<select id="reference"><option value="human">Checked by a person</option><option value="machine">Machine draft alone</option><option value="unknown">Unknown</option></select>
 </section>
-<section id="result">
-<h2>02 &nbsp; Inspect the decision</h2>
-<small>Transcript approved · Training clip A-01</small>
-<div aria-live="polite" aria-atomic="true"><div id="status"></div><ul id="why"></ul></div>
-<div class="actions"><button id="trial">Simulate release</button><button id="undo" disabled>Roll back</button><button id="reset">Reset</button></div>
+<a class="answer" href="#result"><span id="short"></span><span>See why ↓</span></a>
+<section id="result" aria-labelledby="result-title" tabindex="-1">
+<h2 id="result-title">Model release decision</h2>
+<div role="status" aria-atomic="true"><div id="status"></div><ul id="why"></ul></div>
+<div class="actions"><button id="trial" disabled>Simulate release</button><button id="undo" disabled>Roll back</button><button id="reset">Reset</button></div>
 <p id="log" role="status">Version 1 is active.</p>
 </section>
 </article>
-<footer>Illustration of proposed rules for reusing a correction in speech research. No participant data, speech model or real approvals are involved. The example assumes permission for evaluation and uses declared metadata. It cannot verify consent, detect unlabelled duplicates or establish model quality. A real release requires further checks and human authorisation.</footer>
 </main>
+<footer class="wrap">This example uses invented records and assumes permission for evaluation. It can illustrate a policy but cannot verify consent, identify every duplicate or establish model quality. No audio is collected and no model is trained.
+<div><a href="../index.html#work">← Back to HealthVoice</a></div>
+</footer>
 <script>
 const get=id=>document.getElementById(id)
 const controls=[...document.querySelectorAll('select')]
@@ -46,8 +92,9 @@ function check(){
  if(get('recording').value==='A') reasons.push('Separate the recordings. Both clips come from interview A, so this test could overstate performance.')
  if(get('reference').value!=='human') reasons.push('This reference needs independent human verification before it can be used to judge the model.')
  const ok=!reasons.length
- get('status').textContent=active===2?'Release simulated':ok?'Ready for human review':'Candidate blocked'
+ get('status').textContent=active===2?'Release simulated':ok?'Ready for human review':'Release blocked'
  get('status').className=ok?'ok':''
+ get('short').textContent=get('status').textContent
  if(active===2)reasons.push('Version 2 has replaced version 1 in this example. Roll back to practise restoring the earlier release.')
  else if(ok)reasons.push('These example checks pass. The evaluation clip comes from interview B and has a human-verified reference. Simulate approval, then try a rollback.')
  get('why').replaceChildren(...reasons.map(text=>{const li=document.createElement('li');li.textContent=text;return li}))
@@ -57,9 +104,10 @@ function check(){
  return ok
 }
 controls.forEach(el=>el.onchange=check)
-get('trial').onclick=()=>{if(check()){active=2;get('log').textContent='Version 2 is active in this simulation. Roll back to restore version 1.';check()}}
-get('undo').onclick=()=>{active=1;get('log').textContent='Version 1 restored. Version 2 is no longer active.';check()}
+get('trial').onclick=()=>{if(check()){active=2;get('log').textContent='Version 2 is active in this simulation.';check();get('undo').focus()}}
+get('undo').onclick=()=>{active=1;get('log').textContent='Version 1 restored. Version 2 is no longer active.';check();get('trial').focus()}
 get('reset').onclick=()=>{controls.forEach(el=>el.selectedIndex=0);active=1;get('log').textContent='Version 1 is active.';check()}
 check()
 </script>
+</body>
 </html>

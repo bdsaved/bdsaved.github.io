@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 280">
-<defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" fill="none" stroke="#aec3b2" stroke-width=".7"/></pattern></defs>
-<rect x="15" y="20" width="480" height="240" fill="url(#grid)"/>
-<rect x="195" y="20" width="150" height="240" fill="#dcefae" opacity=".65"/>
-<path d="M195 20V260M345 20V260" stroke="#487563" stroke-dasharray="4 5"/>
-<g stroke="#114e42" stroke-linecap="round" stroke-width="2.15"><path d="M18 137V143"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 145">
+<defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" fill="none" stroke="#98bed9" stroke-width=".7"/></pattern></defs>
+<rect x="15" y="5" width="480" height="135" fill="url(#grid)"/>
+<rect x="195" y="5" width="150" height="135" fill="#83e6e2" opacity=".65"/>
+<path d="M195 5V140M345 5V140" stroke="#00868e" stroke-dasharray="4 5"/>
+<g transform="translate(0 -8) scale(1 .58)" stroke="#004787" stroke-linecap="round" stroke-width="2.15"><path d="M18 137V143"/>
 <path d="M21 137V143"/>
 <path d="M24 137V143"/>
 <path d="M27 136V144"/>
@@ -163,6 +163,6 @@
 <path d="M489 137V143"/>
 <path d="M492 137V143"/>
 </g>
-<g font-family="monospace" font-size="13" font-weight="bold" fill="#356454"><text x="23" y="37">01</text><text x="205" y="37">02</text><text x="355" y="37">03</text></g>
-<path stroke="#b54822" stroke-width="2" d="M257 20V260"/><path fill="#b54822" d="M251 18h12l-6 9z"/>
+
+<path stroke="#064764" stroke-width="2" d="M257 5V140"/><path fill="#064764" d="M251 4h12l-6 9z"/>
 </svg>
