@@ -1,5 +1,5 @@
 @font-face{font-family:Manrope;src:url(fonts/manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
-@font-face{font-family:Source;src:url(fonts/source-sans-3.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:Source;src:url(fonts/source-sans-3.woff2) format("woff2");font-weight:200 900;font-display:optional}
 *{box-sizing:border-box}
 :root{
   --navy:#061d39;
@@ -46,6 +46,7 @@ nav{gap:32px;margin-left:auto;margin-right:28px}
 .intro{display:grid;grid-template-columns:1.55fr 1fr;align-items:center;gap:6%;padding:clamp(58px,6vw,84px) 0 clamp(64px,6.7vw,100px)}
 .bio{grid-row:1;grid-column:1}
 .portrait{grid-column:2;grid-row:1;justify-self:center;width:min(91%,322px);aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 6px #062949,0 0 0 7px #8be6e2}
+.portrait picture{display:contents}
 .portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 13%;transform:scale(1.67);transform-origin:47% 13%}
 .location{margin:0 0 14px;gap:7px;color:var(--aqua);font-weight:550;font-size:1.1rem}
 .lead{font-size:clamp(1.22rem,1.65vw,1.5rem);max-width:47ch;line-height:1.48;color:#e3f2ff;margin-top:18px}
